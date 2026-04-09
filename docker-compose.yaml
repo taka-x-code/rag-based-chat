@@ -1,0 +1,25 @@
+services:
+  # 1. Vector Database Service (Qdrant)
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant_db
+    ports:
+      - "6333:6333"
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      # Optional: Set API Key if required by your Qdrant setup
+      QDRANT_API_KEY: "test_key" 
+    restart: always
+
+  # 2. FastAPI Application Service
+  rag-backend:
+    build: .
+    container_name: rag_backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./.env # Load environment variables
+    depends_on:
+      - qdrant # Ensure Qdrant is running first
+    restart: always

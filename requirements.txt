@@ -1,0 +1,28 @@
+# Core Web Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# LangChain & AI Ecosystem
+langchain>=0.1.0
+langchain-community>=0.0.30
+langchain-core>=0.2.0
+langchain-huggingface>=0.2.0
+langchain-classic
+
+# (Note: Do not import langchain_qdrant directly; use langchain-community vectorstores instead)
+
+# Vector Database Client
+qdrant-client>=1.8.0
+
+# AI & PDF Processing
+sentence-transformers>=2.2.2
+transformers>=4.40.0
+torch>=2.2.0
+pydantic-settings>=2.1.0
+python-dotenv>=1.0.0
+pdfminer.six>=20220306
+
+# Optional (if needed)
+tiktoken>=0.6.0
